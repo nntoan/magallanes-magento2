@@ -147,7 +147,12 @@ class MageApplication extends Application
                     $command = new $class();
                     if ($command instanceof AbstractCommand) {
                         $command->setRuntime($this->runtime);
-                        $this->add($command);
+                        // Symfony 7.4 deprecates add() in favour of addCommand(), which 6.x lacks
+                        if (method_exists($this, 'addCommand')) {
+                            $this->addCommand($command);
+                        } else {
+                            $this->add($command);
+                        }
                     }
                 }
             }
