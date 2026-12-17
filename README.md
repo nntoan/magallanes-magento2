@@ -1,6 +1,10 @@
 # Magento Tasks for Magallanes v5
 A bunch of tasks for Magento 2 to play with Magallanes v5.
 
+## Requirements
+- PHP 8.0+
+- Symfony components 6.x or 7.x (Magento 2.4.8 ships Symfony 6.4, Magento 2.4.9 ships Symfony 7.4)
+
 ## Available commands
 - magento/apply-patches
 - magento/cache-clean
